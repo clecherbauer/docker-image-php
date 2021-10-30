@@ -21,8 +21,8 @@ $aptInstall gcc \
             libgif-dev \
             webp
 
-wget https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.1.0.tar.gz
-tar xvzf libwebp-1.1.0.tar.gz && cd libwebp-1.1.0 && ./configure --disable-dependency-tracking && make install && cd .. && rm -rf libwebp-1.1.0
+wget https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.2.1.tar.gz
+tar xvzf libwebp-1.2.1.tar.gz && cd libwebp-1.2.1 && ./configure --disable-dependency-tracking && make install && cd .. && rm -rf libwebp-1.2.1
 apt remove gcc make -y
 apt autoremove -y
 
@@ -35,7 +35,6 @@ $aptInstall imagemagick \
             php8.0
 
 $aptInstall php8.0-apcu \
-            php8.0-apcu-bc \
             php8.0-bcmath \
             php8.0-cli \
             php8.0-common \
