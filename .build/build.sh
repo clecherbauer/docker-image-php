@@ -30,32 +30,32 @@ apt autoremove -y
 $aptInstall apache2 libapache2-mod-xsendfile
 
 $aptInstall imagemagick \
-            libapache2-mod-php7.4 \
+            libapache2-mod-php8.0 \
             libssh2-1 \
-            php7.4
+            php8.0
 
-$aptInstall php7.4-apcu \
-            php7.4-apcu-bc \
-            php7.4-bcmath \
-            php7.4-cli \
-            php7.4-common \
-            php7.4-curl \
-            php7.4-gd \
-            php7.4-mysqlnd \
-            php7.4-memcache \
-            php7.4-memcached \
-            php7.4-imagick \
-            php7.4-imap \
-            php7.4-intl \
-            php7.4-mbstring \
+$aptInstall php8.0-apcu \
+            php8.0-apcu-bc \
+            php8.0-bcmath \
+            php8.0-cli \
+            php8.0-common \
+            php8.0-curl \
+            php8.0-gd \
+            php8.0-mysqlnd \
+            php8.0-memcache \
+            php8.0-memcached \
+            php8.0-imagick \
+            php8.0-imap \
+            php8.0-intl \
+            php8.0-mbstring \
             php-pear \
-            php7.4-soap \
-            php7.4-sqlite \
-            php7.4-ssh2 \
-            php7.4-xdebug \
-            php7.4-xml \
-            php7.4-xsl \
-            php7.4-zip
+            php8.0-soap \
+            php8.0-sqlite \
+            php8.0-ssh2 \
+            php8.0-xdebug \
+            php8.0-xml \
+            php8.0-xsl \
+            php8.0-zip
 
 apt-get clean
 rm -rf /var/lib/apt/lists/*
@@ -77,16 +77,16 @@ phpenmod bcmath \
          xdebug
 
 # enable apache modules
-a2enmod php7.4 rewrite headers xsendfile expires
+a2enmod php8.0 rewrite headers xsendfile expires
 
 echo "ServerTokens Prod" >> /etc/apache2/apache2.conf
 echo "ServerSignature Off" >> /etc/apache2/apache2.conf
 
 # server php settings
-echo "xdebug.max_nesting_level=1000" >> /etc/php/7.4/custom.ini
-echo "date.timezone=Europe/Zurich" >> /etc/php/7.4/custom.ini
-ln -s /etc/php/7.4/custom.ini /etc/php/7.4/apache2/conf.d/custom.ini
-ln -s /etc/php/7.4/custom.ini /etc/php/7.4/cli/conf.d/custom.ini
+echo "xdebug.max_nesting_level=1000" >> /etc/php/8.0/custom.ini
+echo "date.timezone=Europe/Zurich" >> /etc/php/8.0/custom.ini
+ln -s /etc/php/8.0/custom.ini /etc/php/8.0/apache2/conf.d/custom.ini
+ln -s /etc/php/8.0/custom.ini /etc/php/8.0/cli/conf.d/custom.ini
 
 # install composer
 curl https://getcomposer.org/composer-stable.phar > /usr/bin/composer
